@@ -105,6 +105,29 @@
     .cover .year { font-size: 15pt; font-weight: 700; margin-top: 4mm; }
     .edition { display: inline-block; margin-top: 4mm; font-size: 10pt; font-weight: 700; color: var(--accent); background: #fff; border: 1px solid var(--gold); border-radius: 1mm; padding: 0 4mm; }
 
+
+    /* ===== المقدمة والخاتمة ===== */
+    .prose p { margin: 0 0 3.5mm; text-align: justify; font-size: 10.5pt; line-height: 1.85; }
+    .prose h3 { font-size: 12pt; font-weight: 800; color: var(--accent); margin: 7mm 0 2.5mm; }
+    .prose h3::before { content: ""; display: inline-block; width: 3mm; height: 3mm; background: var(--gold); margin-left: 2.5mm; vertical-align: middle; }
+    .facts-row { display: flex; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 4mm 0 2mm; }
+    .facts-row div { flex: 1; text-align: center; padding: 3mm 1mm; }
+    .facts-row div + div { border-right: 1px solid var(--rule); }
+    .facts-row b { display: block; font-size: 15pt; color: var(--accent); line-height: 1.3; }
+    .facts-row span { font-size: 8.5pt; color: var(--muted); }
+    .src-note { font-size: 8pt; color: var(--muted); margin: 0 0 3mm; }
+    .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2mm; }
+    .vm div { border-right: 3px solid var(--gold); padding: 1mm 4mm 1mm 0; }
+    .vm b { display: block; color: var(--accent); font-size: 10.5pt; margin-bottom: 1mm; }
+    .vm span { font-size: 10pt; line-height: 1.8; }
+    .steps { list-style: none; margin: 2mm 0 0; padding: 0; counter-reset: s; }
+    .steps li { counter-increment: s; display: flex; gap: 4mm; margin-bottom: 3mm; align-items: flex-start; }
+    .steps li::before { content: counter(s); flex: 0 0 7mm; height: 7mm; border: 1px solid var(--accent); color: var(--accent); font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9.5pt; }
+    .steps b { color: var(--ink); }
+    .reading { columns: 2; column-gap: 8mm; margin: 1mm 0 0; padding: 0 4.5mm 0 0; }
+    .reading li { margin-bottom: .8mm; }
+    .reading li::marker { color: var(--gold); }
+
     /* ===== الصفحة الأخيرة: مراجع الوثيقة ===== */
     .back { text-align: right; }
     .back .refs-box { background: #fff; border: 1px solid #c9d8cd; border-top: 1.2mm solid var(--accent); border-radius: 2mm; padding: 9mm 10mm; margin-top: 30mm; }
@@ -237,6 +260,38 @@
 
         let html = '';
 
+        // المقدمة
+        html += `<hr class="screen-sep">
+        <section class="prose new-page">
+            <h2 class="page-title">المقدمة</h2>
+            <p>تؤمن جمعية البر بالأحساء بأن الأثر المستدام يبدأ حين ينتقل المستفيد من تلقّي الرعاية إلى المشاركة في صناعة مستقبله. ومن هذا المنطلق تمضي الجمعية في تحولها الاستراتيجي من التنفيذ إلى التمكين، وفق خطتها الاستراتيجية للأعوام 2025–2030م التي جعلت «التمكين التنموي الفاعل والمستدام» في مقدمة أهدافها.</p>
+            <p>ويأتي هذا الدليل ثمرةً لهذا التوجه؛ إذ يجمع البرامج والمشاريع التنموية المعدّة لعام 2027م، وعددها (${programsData.length}) برنامجًا ومشروعًا، موزعة على أربع مبادرات استراتيجية: ${groups.map(g => g.name.replace('مبادرة ', '')).join('، ')}. وقد صُمّمت هذه البرامج لتلبي احتياجات الأسرة وعائلها وأبنائها، وتزوّدهم بالمعارف والمهارات التي تعينهم على الاستقلالية وتحسين جودة حياتهم.</p>
+
+            <h3>عن الجمعية <span style="font-weight:400;font-size:8pt;color:var(--muted)">(المصدر: الخطة الاستراتيجية للجمعية)</span></h3>
+            <p>تأسست جمعية البر بالأحساء عام 1400هـ، وهي من أكبر الجمعيات الأهلية في المملكة العربية السعودية وأعرقها، ومرخّصة من المركز الوطني لتنمية القطاع غير الربحي برقم (34). وتخدم المستفيدين عبر فروعها المنتشرة في مدن محافظة الأحساء وقراها وهجرها.</p>
+            <div class="facts-row">
+                <div><b>1400هـ</b><span>عام التأسيس</span></div>
+                <div><b>15</b><span>فرعًا</span></div>
+                <div><b>8,224</b><span>أسرة مستفيدة</span></div>
+                <div><b>36,651</b><span>مستفيدًا</span></div>
+            </div>
+
+            <div class="vm">
+                <div><b>الرؤية</b><span>مستفيدون ممكَّنون، وخدمات شاملة، ومجتمع متكاتف، وموارد مستدامة.</span></div>
+                <div><b>الرسالة</b><span>جمعية تنموية توفر الرعاية والتمكين للأسر والأفراد المحتاجين، لتوفر لهم جودة الحياة، وتحقيق التنمية المستدامة، عبر منظومة عمل متكاملة وبرامج ومبادرات متجددة.</span></div>
+            </div>
+
+            <h3>منهجية إعداد الدليل</h3>
+            <ol class="steps">
+                <li><span><b>دراسة احتياج المستفيدين لعام 2027م:</b> استُطلعت آراء (582) مستفيدًا ومستفيدة حول احتياجاتهم التنموية لعائل الأسرة والأبناء. وتصدّرت احتياجات عائل الأسرة: الإسعافات الأولية (65%)، ومعرض الأسر المنتجة (56%)، والتجميل وفن المكياج (51%)، وتصدّرت احتياجات الأبناء: اللغة الإنجليزية الصيفي (74%)، والتقوية الدراسية (64%)، ومهارات الحاسب الآلي (56%).</span></li>
+                <li><span><b>تصويت المشاريع لعام 2027م:</b> صوّت (26) مشاركًا من (6) مراكز، من مديري المراكز ومشرفي البرامج وممثلي المستفيدين، على استمرارية (101) نشاط، إلى جانب (21) مقترحًا جديدًا، وصُنّف (50) نشاطًا منها بأولوية عالية.</span></li>
+                <li><span><b>بطاقات المشاريع وخطة التشغيل:</b> إعداد بطاقة تفصيلية لكل برنامج تحدد وصفه وهدفه العام وأهدافه القابلة للقياس ومسوغاته ومؤشرات أدائه ومخرجاته المتوقعة، ثم اختيار المراكز لبرامجها؛ ليُفعَّل في خطة عام 2027م (55) برنامجًا بـ(126) نسخة تنفيذية عبر (16) مركزًا وجهة.</span></li>
+            </ol>
+
+            <h3>كيف تقرأ هذا الدليل</h3>
+            <p>يبدأ الدليل بفهرس للبرامج، ثم تُعرض كل مبادرة في صفحة تعريفية تتبعها برامجها. ولكل برنامج صفحة مستقلة تتضمن: الفئة المستهدفة، ووصف البرنامج، والهدف العام، والأهداف القابلة للقياس، والمسوغات، ومؤشرات الأداء، والمخرجات المتوقعة.</p>
+        </section>`;
+
         // الفهرس
         html += `<hr class="screen-sep"><section class="new-page"><h2 class="page-title">فهرس البرامج</h2><div class="toc">`;
         groups.forEach(g => {
@@ -277,6 +332,21 @@
                 </article>`;
             });
         });
+
+        // الخاتمة
+        html += `<hr class="screen-sep">
+        <section class="prose new-page">
+            <h2 class="page-title">الخاتمة</h2>
+            <p>يمثّل هذا الدليل خطوةً في مسيرة الجمعية نحو تنمية مستدامة يكون المستفيد شريكًا فيها؛ فالبرامج الواردة فيه ليست غاية في ذاتها، بل وسائل لتمكين الأسرة وأفرادها من بناء حياة أكثر استقرارًا واستقلالًا.</p>
+            <h3>المتابعة وقياس الأثر</h3>
+            <p>تلتزم الجمعية بمتابعة تنفيذ هذه البرامج وقياس أثرها وفق المؤشرات المحددة لكل برنامج، من خلال القياسات القبلية والبعدية واستبانات الرضا، وتوظيف نتائجها في تحسين البرامج وتطويرها.</p>
+            <h3>النسخ القادمة</h3>
+            <p>هذه هي النسخة الأولى من الدليل، وستُبنى النسخ القادمة على ما تكشفه نتائج التنفيذ ودراسات الاحتياج المقبلة، بما يضمن بقاء البرامج متصلة باحتياج المستفيدين الفعلي.</p>
+            <h3>دعوة للشراكة</h3>
+            <p>تدعو الجمعية شركاءها من الجهات الحكومية والخاصة وغير الربحية، والداعمين والمتطوعين، إلى الإسهام في تبنّي هذه البرامج ودعمها، لتتسع دائرة أثرها وتصل إلى أكبر عدد من المستفيدين.</p>
+            <h3>شكر وتقدير</h3>
+            <p>تتقدم الجمعية بالشكر لكل من أسهم في إعداد هذا الدليل، من مديري المراكز ومشرفيها، والمستفيدين الذين شاركوا في دراسة الاحتياج والتصويت، وفريق إعداد بطاقات المشاريع.</p>
+        </section>`;
 
         // الصفحة الأخيرة: مراجع الوثيقة
         html += `<hr class="screen-sep">
