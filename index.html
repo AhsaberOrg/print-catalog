@@ -167,7 +167,10 @@
     .initiative ol { margin: 6mm 0 0; padding-right: 5mm; color: var(--muted); font-size: 9.5pt; columns: 2; column-gap: 10mm; }
 
     /* ===== صفحة البرنامج ===== */
-    .program-head { border-bottom: 2px solid var(--accent); padding-bottom: 3mm; margin-bottom: 5mm; }
+    .program-head { border-bottom: 2px solid var(--accent); padding-bottom: 2.5mm; margin-bottom: 4mm; }
+    .skpi { margin-top: 1.5mm; font-size: 8pt; line-height: 1.6; color: var(--ink, #222); display: flex; flex-wrap: wrap; gap: 1mm 1.6mm; align-items: center; }
+    .skpi b { color: var(--accent); font-weight: 700; margin-left: .5mm; }
+    .skpi span { background: var(--tint, #eef5f0); border: 1px solid #cfe0d4; border-radius: 1.2mm; padding: 0 1.8mm; }
     .program-head .meta { display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); font-weight: 600; }
     .program-head h2 { margin: 1.5mm 0 0; font-size: 17pt; line-height: 1.45; font-weight: 800; display: flex; gap: 3mm; align-items: baseline; }
     .program-head .num { color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -180,6 +183,7 @@
     .goal { border-right: 3px solid var(--accent); padding: 1mm 4mm 1mm 0; font-weight: 600; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
     .grid .section { break-inside: avoid; }
+    .grid > .section:nth-last-child(-n+2) { margin-bottom: 0; }
     ul.list, ol.list { margin: 0; padding: 0 4.5mm 0 0; }
     ul.list li, ol.list li { margin-bottom: .6mm; text-align: justify; }
     ul.list li::marker { color: var(--accent); }
@@ -277,7 +281,7 @@
 
             <div class="vm">
                 <div><b>الرؤية</b><span>مستفيدون ممكَّنون، وخدمات شاملة، ومجتمع متكاتف، وموارد مستدامة.</span></div>
-                <div><b>الرسالة</b><span>جمعية تنموية توفر الرعاية والتمكين للأسر والأفراد المحتاجين، لتوفر لهم جودة الحياة، وتحقيق التنمية المستدامة، عبر منظومة عمل متكاملة وبرامج ومبادرات متجددة.</span></div>
+                <div><b>الرسالة</b><span>جمعية تنموية توفر الرعاية والتمكين للأسر والأفراد المحتاجين، لتوفر لهم جودة الحياة، وتحقق التنمية المستدامة، عبر منظومة عمل متكاملة وبرامج ومبادرات متجددة.</span></div>
             </div>
 
             <h3>منهجية إعداد الدليل</h3>
@@ -288,7 +292,7 @@
             </ol>
 
             <h3>كيف تقرأ هذا الدليل</h3>
-            <p>يبدأ الدليل بفهرس للبرامج، ثم تُعرض كل مبادرة في صفحة تعريفية تتبعها برامجها. ولكل برنامج صفحة مستقلة تتضمن: الفئة المستهدفة، ووصف البرنامج، والهدف العام، والأهداف القابلة للقياس، والمسوغات، ومؤشرات الأداء، والمخرجات المتوقعة.</p>
+            <p>يبدأ الدليل بفهرس للبرامج، ثم تُعرض كل مبادرة في صفحة تعريفية تتبعها برامجها. ولكل برنامج صفحة مستقلة تتضمن: الفئة المستهدفة، ووصف البرنامج، والهدف العام، والأهداف القابلة للقياس، والمسوغات، ومؤشرات الأداء، والمخرجات المتوقعة، والمؤشرات الاستراتيجية المرتبطة به.</p>
         </section>`;
 
         // الفهرس
@@ -319,6 +323,7 @@
                         <div class="meta"><span>${esc(g.name)}</span><span>خطة 2027م</span></div>
                         <h2><span class="num">${p._n}</span><span>${esc(p.title)}</span></h2>
                         <div class="tags"><span class="tag">الفئة المستهدفة: ${esc(p.target)}</span></div>
+                        ${toList(p.strategicKpis).length ? `<div class="skpi"><b>المؤشرات الاستراتيجية المرتبطة:</b>${toList(p.strategicKpis).map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
                     </header>
                     ${section('وصف البرنامج', `<p>${esc(p.description || p.brief)}</p>`)}
                     ${p.goal ? section('الهدف العام', `<p class="goal">${esc(p.goal)}</p>`) : ''}
@@ -353,6 +358,7 @@
                     <li>خطة البرامج والمشاريع لعام 2026م.</li>
                     <li>دراسة احتياج المستفيدين لعام 2027م.</li>
                     <li>تصويت المشاريع لعام 2027م.</li>
+                    <li>مؤشرات الخطة الاستراتيجية بعد اعتماد الإدارات لعام 2027م.</li>
                 </ol>
             </div>
             <div class="sign">
